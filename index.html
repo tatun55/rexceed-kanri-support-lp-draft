@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>マンション管理サポート｜REXCEED</title>
+<meta name="description" content="国家資格マンション管理士が、理事会と居住者の架け橋に。REXCEEDの「マンション管理サポート」で、公平公正な第三者の目で管理組合運営を支援します。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#0F2F8A',
+          'navy-dark': '#0A2266',
+          'navy-light': '#2547B5',
+          orange: '#E85820',
+          'orange-dark': '#C9461A',
+          base: '#F5F7FB',
+          ink: '#1A1F36',
+          sub: '#5A6378',
+          line: '#06C755',
+        },
+        fontFamily: {
+          jp: ['"Noto Sans JP"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #1A1F36;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num-display {
+    font-feature-settings: "tnum";
+    letter-spacing: -0.02em;
+  }
+  .ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #8893AB;
+    font-size: 12px;
+    border: 1px dashed #C9D2E3;
+    background: #FAFBFD;
+    padding: 8px;
+    line-height: 1.4;
+  }
+  .smooth-shadow {
+    box-shadow: 0 2px 8px rgba(15, 47, 138, 0.06), 0 1px 2px rgba(15, 47, 138, 0.04);
+  }
+  .card-shadow {
+    box-shadow: 0 4px 16px rgba(15, 47, 138, 0.08), 0 1px 3px rgba(15, 47, 138, 0.04);
+  }
+  .btn-primary {
+    background: #E85820;
+    color: white;
+    transition: background-color 0.15s ease;
+  }
+  .btn-primary:hover { background: #C9461A; }
+  .btn-secondary {
+    background: #0F2F8A;
+    color: white;
+    transition: background-color 0.15s ease;
+  }
+  .btn-secondary:hover { background: #0A2266; }
+  .btn-outline {
+    background: white;
+    color: #0F2F8A;
+    border: 1.5px solid #0F2F8A;
+    transition: all 0.15s ease;
+  }
+  .btn-outline:hover { background: #0F2F8A; color: white; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-arrow { transform: rotate(180deg); }
+  .faq-arrow { transition: transform 0.2s ease; }
+  .topbar-link:hover { color: #E85820; }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #E85820;
+    transition: all 0.2s ease;
+    transform: translateX(-50%);
+  }
+  .nav-link:hover::after { width: 100%; }
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at top right, rgba(232, 88, 32, 0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
+  }
+  .check-orange {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 9999px;
+    background: #FFEDE3;
+    color: #E85820;
+    flex-shrink: 0;
+  }
+  .number-circle {
+    width: 56px; height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #0F2F8A;
+    color: white;
+    font-weight: 700;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(15, 47, 138, 0.25);
+  }
+
+  /* ========== HERO MOCKUPS (image-based) ========== */
+  .hero-x-band {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* ========== Estimate carousel ========== */
+  .est-carousel { position: relative; }
+  .est-slide { display: none; }
+  .est-slide.active { display: block; animation: estFade .45s ease both; }
+  @keyframes estFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .est-dots button {
+    width: 8px; height: 8px; padding: 0; border: 0;
+    border-radius: 9999px;
+    background: #C9D2E3;
+    transition: width .25s ease, background .25s ease;
+    cursor: pointer;
+  }
+  .est-dots button.active { width: 22px; background: #0F2F8A; }
+
+  /* ========== Contact modal ========== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10, 34, 102, 0.55);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 16px;
+    animation: modalFade .2s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+  .modal-card {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%; max-width: 540px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,.24);
+    animation: modalSlide .25s ease both;
+  }
+  @keyframes modalSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .modal-input {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid #D1D5DB; border-radius: 6px;
+    font-size: 14px; color: #1A1F36;
+    transition: border-color .15s ease;
+  }
+  .modal-input:focus { outline: none; border-color: #0F2F8A; box-shadow: 0 0 0 3px rgba(15,47,138,.12); }
+  .modal-label { display: block; font-size: 13px; font-weight: 700; color: #1A1F36; margin-bottom: 6px; }
+  .modal-required { color: #E85820; font-size: 11px; margin-left: 4px; }
+  @media (max-width: 767px) {
+    .hero-mockups {
+      flex-direction: column;
+      gap: 32px;
+      min-height: auto !important;
+    }
+    .hero-mockups .pc-mockup {
+      margin-right: 0 !important;
+    }
+    .hero-mockups .pc-mockup img {
+      max-width: 320px;
+    }
+    .hero-mockups .phone-mockup {
+      position: static !important;
+      bottom: auto !important;
+      right: auto !important;
+    }
+    .hero-mockups .phone-mockup img {
+      max-width: 160px;
+    }
+  }
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="bg-navy text-white text-xs hidden md:block">
+  <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-9">
+    <div class="flex items-center gap-5">
+      <span class="opacity-80">運営：株式会社レクシード</span>
+      <span class="opacity-60">|</span>
+      <span class="opacity-80">国家資格マンション管理士による管理組合サポート</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="#" class="topbar-link opacity-90 hover:opacity-100">運営会社</a>
+      <a href="#" class="topbar-link opacity-90 hover:opacity-100">採用情報</a>
+      <a href="#" class="topbar-link opacity-90 hover:opacity-100">お知らせ</a>
+      <a href="#" class="topbar-link opacity-90 hover:opacity-100">English</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN HEADER ============ -->
+<header class="sticky top-0 z-50 bg-white border-b border-gray-100 smooth-shadow">
+  <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
+    <div class="flex items-center gap-10">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="./logo.png" alt="REXCEED" class="h-9 w-auto" />
+        <span class="hidden lg:inline text-xs text-sub border-l border-gray-200 pl-3 leading-tight">
+          マンション管理<br/>サポート
+        </span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-[14px] font-medium text-ink">
+        <a href="#reasons" class="nav-link">選ばれる理由</a>
+        <a href="#features" class="nav-link">サポート内容</a>
+        <a href="#estimate" class="nav-link">見積チェック</a>
+        <a href="#flow" class="nav-link">導入の流れ</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#about" class="nav-link">運営会社</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="tel:0429805080" class="hidden md:flex items-center gap-2 text-navy mr-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="leading-tight">
+          <span class="block text-[10px] text-sub">お電話でのお問合せ</span>
+          <span class="block text-[16px] font-bold num-display">042-980-5080</span>
+        </span>
+      </a>
+      <a href="#contact" class="btn-outline hidden md:inline-block px-4 py-2.5 rounded text-[13px] font-bold">資料請求</a>
+      <a href="#contact" class="btn-primary inline-block px-5 py-2.5 rounded text-[13px] font-bold">お問い合わせ</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero-bg pt-10 pb-12 lg:pt-14 lg:pb-16 relative overflow-hidden">
+  <!-- X-band background stripes (toned down) -->
+  <div class="hero-x-band" aria-hidden="true">
+    <svg viewBox="0 0 1440 720" preserveAspectRatio="none" class="w-full h-full">
+      <defs>
+        <linearGradient id="strokeOrange" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E85820" stop-opacity="0.32"/>
+          <stop offset="50%" stop-color="#E85820" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#E85820" stop-opacity="0.30"/>
+        </linearGradient>
+      </defs>
+      <!-- stripe 1: bottom-left to top-right (thinner + shifted +20% right) -->
+      <polygon points="238,720 472,720 1778,-20 1544,-20" fill="url(#strokeOrange)" opacity="0.08"/>
+      <!-- stripe 2: top-left to bottom-right (thinner + shifted +20% right) -->
+      <polygon points="238,-20 472,-20 1778,720 1544,720" fill="url(#strokeOrange)" opacity="0.08"/>
+    </svg>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <!-- copy side -->
+      <div>
+        <h1 class="text-[23px] sm:text-[29px] lg:text-[31px] xl:text-[36px] font-black leading-[1.20] tracking-tight text-navy mb-5 whitespace-nowrap">
+          「マンション管理サポート」アプリ<span class="text-orange">。</span>
+        </h1>
+        <p class="text-xl lg:text-[28px] font-bold text-navy mb-7 leading-snug">
+          理事会はPCで、居住者様はLINEで。
+        </p>
+
+        <!-- bullets -->
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="text-[15px] text-ink"><strong class="font-bold">国家資格マンション管理士</strong>が、第三者の立場で公平公正にサポート</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="text-[15px] text-ink"><strong class="font-bold">組合専用LINE公式アカウント</strong>を提供。理事会・居住者との相談窓口に</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="text-[15px] text-ink"><strong class="font-bold">見積もり・診断書・管理規約</strong>を経験豊富な専門家がチェック</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="text-[15px] text-ink"><strong class="font-bold">マンション管理士個人との契約</strong>で、必要最低限の費用に抑える</span>
+          </li>
+        </ul>
+
+        <!-- dual CTA -->
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-open-contact="shiryou" class="btn-outline px-7 py-4 rounded text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer">
+            資料を無料ダウンロード
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          </button>
+          <button type="button" data-open-contact="inquiry" class="btn-primary px-7 py-4 rounded text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer">
+            無料でお問い合わせ
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-sub mt-4">※お問合せはLINEからも可能 / 営業時間：平日10:00-18:00 / TEL <span class="num-display font-bold">042-980-5080</span></p>
+      </div>
+
+      <!-- hero visual: PC + Phone mockup images -->
+      <div class="hero-mockups relative min-h-[480px] flex items-center justify-center">
+        <div class="absolute -top-4 -right-4 w-24 h-24 bg-orange/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-navy/10 rounded-full blur-2xl"></div>
+
+        <!-- PC mockup: tilted slightly LEFT, raised slightly -->
+        <div class="pc-mockup relative z-10 mx-auto" style="margin-right: 60px; margin-top: -16px; transform: rotate(-4deg);">
+          <img src="./pc-mockup.png" alt="REXCEED 管理画面"
+               class="w-full max-w-[420px] drop-shadow-2xl" />
+        </div>
+
+        <!-- Phone mockup: tilted slightly RIGHT, pushed down to separate from PC -->
+        <div class="phone-mockup absolute z-20" style="bottom: -24px; right: -10px; transform: rotate(14deg);">
+          <img src="./phone-mockup.png" alt="LINE 公式アカウント"
+               class="w-full max-w-[200px] drop-shadow-2xl" />
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ REASONS / 選ばれる理由 ============ -->
+<section id="reasons" class="py-20 lg:py-24 bg-white">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">REASONS</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4">マンション管理サポートが<br class="md:hidden"/>選ばれる4つの理由</h2>
+      <p class="text-sub text-[15px]">国家資格をもつ専門家が、住民・組合・管理会社の架け橋として伴走します。</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white border border-gray-100 rounded-lg p-7 card-shadow hover:border-orange transition-colors">
+        <div class="ph w-full h-32 rounded mb-5">[mj予定: "国家資格バッジのアイコン"]</div>
+        <p class="text-[11px] text-orange font-bold tracking-wider mb-2">REASON 01</p>
+        <h3 class="text-lg font-bold text-ink mb-3 leading-snug">国家資格をもつ<br/>マンション管理士が担当</h3>
+        <p class="text-[14px] text-sub leading-relaxed">担当するのは国家資格「マンション管理士」を保有する専門家。マンション管理に必要な法令・実務の知識を備えています。</p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-lg p-7 card-shadow hover:border-orange transition-colors">
+        <div class="ph w-full h-32 rounded mb-5">[mj予定: "公平な天秤のアイコン"]</div>
+        <p class="text-[11px] text-orange font-bold tracking-wider mb-2">REASON 02</p>
+        <h3 class="text-lg font-bold text-ink mb-3 leading-snug">第三者の立場で<br/>公平公正にチェック</h3>
+        <p class="text-[14px] text-sub leading-relaxed">管理会社・工事業者から独立した第三者の立場で、見積もり・診断書・管理規約を公平公正にチェック。組合の利益を最優先します。</p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-lg p-7 card-shadow hover:border-orange transition-colors">
+        <div class="ph w-full h-32 rounded mb-5">[mj予定: "経験豊富な専門家のアイコン"]</div>
+        <p class="text-[11px] text-orange font-bold tracking-wider mb-2">REASON 03</p>
+        <h3 class="text-lg font-bold text-ink mb-3 leading-snug">経験豊富な専門家が<br/>理事会の頼れる味方に</h3>
+        <p class="text-[14px] text-sub leading-relaxed">担い手不足で悩む理事会、住民だけで運営する不安、大規模修繕の発注方法など、現場の困りごとに専門知識でお応えします。</p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-lg p-7 card-shadow hover:border-orange transition-colors">
+        <div class="ph w-full h-32 rounded mb-5">[mj予定: "適正価格のアイコン"]</div>
+        <p class="text-[11px] text-orange font-bold tracking-wider mb-2">REASON 04</p>
+        <h3 class="text-lg font-bold text-ink mb-3 leading-snug">個人契約だから<br/>必要最低限の費用に</h3>
+        <p class="text-[14px] text-sub leading-relaxed">マンション管理士個人との契約となるため、大手のような中間コストがかからず、必要最低限の費用でご利用いただけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES (alternating) ============ -->
+<section id="features" class="bg-base">
+  <div class="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+    <div class="text-center mb-14">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FEATURES</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4">サポート内容</h2>
+      <p class="text-sub text-[15px]">マンション管理士が、相談・チェック・代行まで幅広く対応します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 1: LINE相談窓口 -->
+<section class="bg-white py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="order-2 lg:order-1">
+        <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FEATURE 01</p>
+        <h3 class="text-2xl lg:text-[28px] font-bold text-ink mb-4 leading-tight">
+          組合専用のLINE公式アカウントで<br/>いつでも気軽に相談
+        </h3>
+        <p class="text-sub text-[15px] leading-relaxed mb-6">
+          管理組合専用のLINE公式アカウントをご提供。理事会の運営や住民からの相談ごとを、
+          普段使いのLINEからマンション管理士に気軽にご連絡いただけます。
+        </p>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">組合専用LINE公式アカウントを開設</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">理事会・住民の困りごとをLINEで受付</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">オンラインで客観的な助言・相談に対応</span>
+          </li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-[14px] hover:text-orange-dark">
+          詳しく聞いてみる
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="ph w-full h-[340px] rounded-lg">[mj予定: "組合LINE公式アカウントのトーク画面"]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 2: 専門家による各種チェック -->
+<section class="bg-base py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="ph w-full h-[340px] rounded-lg">[mj予定: "見積書・診断書・管理規約を確認する専門家のイメージ"]</div>
+      </div>
+      <div>
+        <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FEATURE 02</p>
+        <h3 class="text-2xl lg:text-[28px] font-bold text-ink mb-4 leading-tight">
+          見積もり・診断書・管理規約を<br/>専門家が公平にチェック
+        </h3>
+        <p class="text-sub text-[15px] leading-relaxed mb-6">
+          工事の見積もりが適正価格なのか、診断書の内容が妥当なのか、管理規約に不利な条項はないか。
+          経験豊富なマンション管理士が、第三者の立場で客観的にチェックします。
+        </p>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">工事見積もりのチェック（妥当性・相場感の確認）</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">建物診断書のチェック（記載内容・優先度の助言）</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">管理規約のチェック（古い条項・不利な定めの洗い出し）</span>
+          </li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-[14px] hover:text-orange-dark">
+          詳しく聞いてみる
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 3: 長期修繕計画・管理規約の見直し -->
+<section class="bg-white py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="order-2 lg:order-1">
+        <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FEATURE 03</p>
+        <h3 class="text-2xl lg:text-[28px] font-bold text-ink mb-4 leading-tight">
+          長期修繕計画・管理規約の<br/>見直しもおまかせ
+        </h3>
+        <p class="text-sub text-[15px] leading-relaxed mb-6">
+          国の義務である長期修繕計画が作れない、内容が古いまま放置されている。
+          管理規約も実態に合わなくなってきた。そんな組合の課題に、マンション管理士が見直しから伴走します。
+        </p>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">長期修繕計画の見直し（将来の修繕費を見える化）</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">管理規約の見直し（実態に合わせた条文整備）</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">大規模修繕の発注方法・進め方をサポート</span>
+          </li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-[14px] hover:text-orange-dark">
+          詳しく聞いてみる
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="ph w-full h-[340px] rounded-lg">[mj予定: "長期修繕計画書のイメージ"]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 4: 理事業務代行・業者交渉 -->
+<section class="bg-base py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="ph w-full h-[340px] rounded-lg">[mj予定: "理事会で専門家が業者と交渉するイメージ"]</div>
+      </div>
+      <div>
+        <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FEATURE 04</p>
+        <h3 class="text-2xl lg:text-[28px] font-bold text-ink mb-4 leading-tight">
+          理事業務の代行・<br/>業者交渉まで支援
+        </h3>
+        <p class="text-sub text-[15px] leading-relaxed mb-6">
+          理事の後継者がいない、住民だけで管理するのは不安、業者交渉に自信がない。
+          そんな組合のために、理事業務の代行や専門業者との交渉までトータルでサポートいたします。
+        </p>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">組合理事業務・運営の代行</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">専門業者との交渉・調整</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="check-orange mt-0.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="text-[15px] text-ink">住民・組合・管理会社の架け橋に</span>
+          </li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-[14px] hover:text-orange-dark">
+          詳しく聞いてみる
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTIMATE CHECK / 見積もりチェック・コスト削減事例 ============ -->
+<section id="estimate" class="bg-white py-20 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">ESTIMATE CHECK</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4 leading-tight">
+        マンション管理士による<br class="md:hidden"/>見積もりチェックで、<br/>
+        <span class="text-orange">大幅コスト削減</span>を実現
+      </h2>
+      <p class="text-sub text-[15px] lg:text-[16px] leading-relaxed max-w-[820px] mx-auto">
+        経験豊富なマンション管理士が、工事内容と見積を公平公正にチェック。<br class="hidden md:block"/>
+        市場原理を活用し、当初予算より低い見積もりを実現します。
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center mb-10">
+      <!-- left: 3 points -->
+      <div>
+        <ul class="space-y-6">
+          <li class="flex items-start gap-5">
+            <div class="number-circle shrink-0" style="width: 48px; height: 48px; font-size: 18px;">01</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-ink text-[17px] mb-2 leading-snug">公平公正なプロの目でチェック</h3>
+              <p class="text-sub text-[14px] leading-relaxed">
+                工事発注・見積・作業品質を、経験豊富なマンション管理士の目で公平公正にチェック。第三者視点での評価で、隠れたムダや過剰な仕様を見抜きます。
+              </p>
+            </div>
+          </li>
+          <li class="flex items-start gap-5">
+            <div class="number-circle shrink-0" style="width: 48px; height: 48px; font-size: 18px;">02</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-ink text-[17px] mb-2 leading-snug">相見積もりで市場原理を活用</h3>
+              <p class="text-sub text-[14px] leading-relaxed">
+                相見積もりの知識を活かし、複数業者から最適な提案を引き出します。市場競争の力で、適正価格・適正品質の工事を実現します。
+              </p>
+            </div>
+          </li>
+          <li class="flex items-start gap-5">
+            <div class="number-circle shrink-0" style="width: 48px; height: 48px; font-size: 18px;">03</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-ink text-[17px] mb-2 leading-snug">予算より低い見積もりを実現</h3>
+              <p class="text-sub text-[14px] leading-relaxed">
+                ご要望に応じた工事を実現しつつ、当初計画の設計予算より低い見積もりを実現。「品質を落とさずコストを下げる」を両立します。
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- right: Carousel of actual estimate examples -->
+      <div>
+        <div class="bg-base rounded-lg p-6 lg:p-8 card-shadow">
+          <p class="text-[11px] text-orange font-bold tracking-[0.2em] mb-2 text-center">CASE STUDY</p>
+          <p class="text-center text-[15px] font-bold text-navy mb-6">大規模修繕 見積もり実例</p>
+
+          <div class="est-carousel" data-est-carousel>
+            <!-- Slide A: 50戸 -->
+            <div class="est-slide active">
+              <div class="text-center mb-6">
+                <p class="text-[11px] tracking-[0.18em] text-orange font-semibold">例 A</p>
+                <p class="text-[13px] font-bold text-navy leading-snug mt-1">50戸マンション・第3回目の大規模修繕工事</p>
+              </div>
+              <div class="flex items-end justify-center gap-8 sm:gap-10 h-56 mb-4">
+                <div class="flex flex-col items-center">
+                  <div class="relative">
+                    <div class="w-20 sm:w-24 rounded-t-md bg-navy" style="height:200px;"></div>
+                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-wider text-navy">設計予算</span>
+                  </div>
+                  <p class="mt-3 text-[12px] font-bold text-navy font-mono">7,337 万円</p>
+                </div>
+                <div class="flex flex-col items-center justify-end pb-14">
+                  <div class="text-orange font-black text-[22px] leading-none">−34.5%</div>
+                  <svg width="36" height="20" viewBox="0 0 36 20" fill="none" class="mt-2"><path d="M2 10 L30 10 M22 3 L30 10 L22 17" stroke="#E85820" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <p class="mt-1 text-[10px] font-semibold text-orange">2,530万円削減</p>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="relative">
+                    <div class="w-20 sm:w-24 rounded-t-md bg-orange" style="height:131px;"></div>
+                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-wider text-orange">採用見積</span>
+                  </div>
+                  <p class="mt-3 text-[12px] font-bold text-navy font-mono">4,807 万円</p>
+                </div>
+              </div>
+              <div class="h-px bg-gray-300"></div>
+              <p class="mt-4 text-center text-[12px] text-sub">9社相見積もり中、E社採用</p>
+            </div>
+
+            <!-- Slide B: 300戸 -->
+            <div class="est-slide">
+              <div class="text-center mb-6">
+                <p class="text-[11px] tracking-[0.18em] text-orange font-semibold">例 B</p>
+                <p class="text-[13px] font-bold text-navy leading-snug mt-1">300戸マンション・第3回目の大規模修繕工事</p>
+              </div>
+              <div class="flex items-end justify-center gap-8 sm:gap-10 h-56 mb-4">
+                <div class="flex flex-col items-center">
+                  <div class="relative">
+                    <div class="w-20 sm:w-24 rounded-t-md bg-navy" style="height:200px;"></div>
+                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-wider text-navy">設計予算</span>
+                  </div>
+                  <p class="mt-3 text-[12px] font-bold text-navy font-mono">10億 2,328 万円</p>
+                </div>
+                <div class="flex flex-col items-center justify-end pb-14">
+                  <div class="text-orange font-black text-[22px] leading-none">−32.3%</div>
+                  <svg width="36" height="20" viewBox="0 0 36 20" fill="none" class="mt-2"><path d="M2 10 L30 10 M22 3 L30 10 L22 17" stroke="#E85820" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <p class="mt-1 text-[10px] font-semibold text-orange">3億3,028万円削減</p>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="relative">
+                    <div class="w-20 sm:w-24 rounded-t-md bg-orange" style="height:135px;"></div>
+                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-wider text-orange">採用見積</span>
+                  </div>
+                  <p class="mt-3 text-[12px] font-bold text-navy font-mono">6億 9,300 万円</p>
+                </div>
+              </div>
+              <div class="h-px bg-gray-300"></div>
+              <p class="mt-4 text-center text-[12px] text-sub">9社相見積もり中、A社採用</p>
+            </div>
+
+            <!-- Dots -->
+            <div class="est-dots flex justify-center gap-2 mt-5">
+              <button type="button" data-idx="0" class="active" aria-label="例 A"></button>
+              <button type="button" data-idx="1" aria-label="例 B"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom lead -->
+    <div class="max-w-[820px] mx-auto bg-base rounded-lg p-6 flex items-start gap-4 border border-gray-100">
+      <div class="w-10 h-10 bg-orange/10 text-orange rounded-full flex items-center justify-center shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <p class="font-bold text-ink mb-1 text-[15px]">将来不安に備える、計画・規約・診断のサポートも可能</p>
+        <p class="text-sub text-[13px] leading-relaxed">長期修繕計画・管理規約・診断結果のチェックや改定もサポート可能です。マンションの「いま」と「未来」の両方を、専門家と一緒に整理しましょう。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+
+<!-- ============ FLOW / 導入の流れ ============ -->
+<section id="flow" class="bg-white py-20 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FLOW</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4">導入の流れ</h2>
+      <p class="text-sub text-[15px]">お問合せからサポート開始まで、5つのステップで進めます。</p>
+    </div>
+
+    <div class="relative">
+      <!-- connector line -->
+      <div class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-gray-200"></div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 relative">
+        <div class="text-center">
+          <div class="number-circle mx-auto mb-4">01</div>
+          <div class="ph w-16 h-16 mx-auto rounded mb-3">[mj予定: "問合せアイコン"]</div>
+          <h3 class="font-bold text-ink text-[15px] mb-2">お問合せ</h3>
+          <p class="text-sub text-[13px] leading-relaxed">フォーム・お電話・LINEからお気軽にご相談ください。</p>
+        </div>
+        <div class="text-center">
+          <div class="number-circle mx-auto mb-4">02</div>
+          <div class="ph w-16 h-16 mx-auto rounded mb-3">[mj予定: "返答・相談アイコン"]</div>
+          <h3 class="font-bold text-ink text-[15px] mb-2">ご返答・個別のご相談</h3>
+          <p class="text-sub text-[13px] leading-relaxed">担当者よりご返答し、個別の状況をヒアリングいたします。</p>
+        </div>
+        <div class="text-center">
+          <div class="number-circle mx-auto mb-4">03</div>
+          <div class="ph w-16 h-16 mx-auto rounded mb-3">[mj予定: "契約書アイコン"]</div>
+          <h3 class="font-bold text-ink text-[15px] mb-2">ご契約</h3>
+          <p class="text-sub text-[13px] leading-relaxed">管理組合と株式会社レクシードとの間でご契約を締結します。</p>
+        </div>
+        <div class="text-center">
+          <div class="number-circle mx-auto mb-4">04</div>
+          <div class="ph w-16 h-16 mx-auto rounded mb-3">[mj予定: "専門家アイコン"]</div>
+          <h3 class="font-bold text-ink text-[15px] mb-2">マンション管理士による導入</h3>
+          <p class="text-sub text-[13px] leading-relaxed">担当マンション管理士がLINE公式アカウントの開設など導入準備を行います。</p>
+        </div>
+        <div class="text-center">
+          <div class="number-circle mx-auto mb-4">05</div>
+          <div class="ph w-16 h-16 mx-auto rounded mb-3">[mj予定: "サポート開始アイコン"]</div>
+          <h3 class="font-bold text-ink text-[15px] mb-2">サポート開始</h3>
+          <p class="text-sub text-[13px] leading-relaxed">相談・チェック・代行など、選択いただいたプランのサポートを開始します。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 max-w-[700px] mx-auto bg-base rounded-lg p-6 flex items-start gap-4 border border-gray-100">
+      <div class="w-10 h-10 bg-orange/10 text-orange rounded-full flex items-center justify-center shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      </div>
+      <div>
+        <p class="font-bold text-ink mb-1 text-[15px]">理事会・総会での承認が必要な場合もご相談ください</p>
+        <p class="text-sub text-[13px] leading-relaxed">ご契約には管理規約上、理事会決議や総会決議が必要となる場合があります。導入検討段階での資料準備もサポートいたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-base py-20 lg:py-24">
+  <div class="max-w-[860px] mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-2">FAQ</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4">よくあるご質問</h2>
+      <p class="text-sub text-[15px]">よくお寄せいただくご質問をまとめました。</p>
+    </div>
+
+    <div class="space-y-3">
+      <details class="bg-white rounded-lg card-shadow group" open>
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">マンション管理士とは何ですか？管理会社とは違うのでしょうか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          マンション管理士は、マンション管理に関する国家資格を保有する専門家です。管理会社とは異なり、特定の管理会社や工事業者から独立した第三者の立場で、組合の利益を最優先にした客観的な助言や各種チェックを行います。
+        </div>
+      </details>
+
+      <details class="bg-white rounded-lg card-shadow group">
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">既存の管理会社と契約していますが、併用できますか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          はい、併用いただけます。管理会社の業務を置き換えるものではなく、組合に対して第三者の立場から助言・チェック・代行を提供するサービスです。管理会社から提示された見積もりや計画について、客観的なセカンドオピニオンとしてご活用いただけます。
+        </div>
+      </details>
+
+      <details class="bg-white rounded-lg card-shadow group">
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">大規模修繕の発注方法や相見積もりに不慣れでも相談できますか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          ご相談ください。経験豊富なマンション管理士が、大規模修繕の進め方・相見積もりの取り方・見積書の見方をサポートします。市場原理を活用することで、設計予算より低い見積もりを実現した事例も多数ございます。
+        </div>
+      </details>
+
+      <details class="bg-white rounded-lg card-shadow group">
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">理事の後継者がいません。理事業務の代行までお願いできますか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          はい、組合理事業務・運営の代行や、専門業者との交渉までサポートいたします。担い手不足で困っている理事会の頼れる味方として、住民・組合・管理会社の架け橋になります。詳細はヒアリングのうえご提案いたします。
+        </div>
+      </details>
+
+      <details class="bg-white rounded-lg card-shadow group">
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">ご契約には総会決議が必要ですか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          管理規約の規定や契約内容により、理事会決議で進められるケースと、総会承認が必要となるケースがございます。導入検討段階での社内資料・総会用説明資料の準備もサポートいたしますので、お気軽にご相談ください。
+        </div>
+      </details>
+
+      <details class="bg-white rounded-lg card-shadow group">
+        <summary class="px-6 py-5 flex items-start gap-4 font-bold text-ink">
+          <span class="text-orange text-lg leading-none mt-0.5 shrink-0">Q.</span>
+          <span class="flex-1 text-[15px] leading-snug">費用はどのくらいかかりますか？</span>
+          <svg class="faq-arrow w-5 h-5 text-sub shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="px-6 pb-6 pl-[3.5rem] text-sub text-[14px] leading-relaxed">
+          マンションの規模やご希望のサポート範囲によって異なるため、まずはお問い合わせください。マンション管理士個人との契約となるため、大手のような中間コストがかからず、必要最低限の費用に抑えることができます。
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER CTA BANNER ============ -->
+<section id="contact" class="bg-navy text-white py-20 lg:py-24 relative overflow-hidden">
+  <!-- subtle X motif -->
+  <div class="absolute -top-12 -right-12 w-72 h-72 opacity-20 pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="w-full h-full">
+      <line x1="10" y1="10" x2="90" y2="90" stroke="#E85820" stroke-width="0.6"/>
+      <line x1="90" y1="10" x2="10" y2="90" stroke="#E85820" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="absolute -bottom-12 -left-12 w-56 h-56 opacity-10 pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="w-full h-full">
+      <line x1="10" y1="10" x2="90" y2="90" stroke="#FFFFFF" stroke-width="0.6"/>
+      <line x1="90" y1="10" x2="10" y2="90" stroke="#FFFFFF" stroke-width="0.6"/>
+    </svg>
+  </div>
+
+  <div class="max-w-[1100px] mx-auto px-6 relative">
+    <div class="text-center mb-12">
+      <p class="text-orange font-bold text-xs tracking-[0.2em] mb-3">CONTACT</p>
+      <h2 class="text-3xl lg:text-[40px] font-bold leading-tight mb-4">
+        まずはお気軽に<br class="md:hidden"/>ご相談ください
+      </h2>
+      <p class="text-white/80 text-[15px] lg:text-[16px]">
+        理事会の現状ヒアリング、デモ画面のご紹介、お見積もりまで <span class="text-orange font-bold">すべて無料</span> で対応いたします。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 max-w-[920px] mx-auto">
+      <!-- form CTA -->
+      <a href="#" class="bg-white text-navy rounded-lg p-7 hover:bg-orange hover:text-white transition-colors text-center group">
+        <div class="w-14 h-14 rounded-full bg-orange/10 group-hover:bg-white/20 mx-auto mb-4 flex items-center justify-center text-orange group-hover:text-white">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <p class="font-bold text-[16px] mb-2">フォームから相談</p>
+        <p class="text-xs opacity-80 mb-4">フォームは随時受付・営業日内に回答</p>
+        <span class="inline-block btn-primary group-hover:bg-white group-hover:text-orange px-5 py-2.5 rounded text-[13px] font-bold">フォームへ進む</span>
+      </a>
+
+      <!-- LINE CTA -->
+      <a href="#" class="bg-white text-navy rounded-lg p-7 hover:bg-line hover:text-white transition-colors text-center group">
+        <div class="w-14 h-14 rounded-full bg-line/10 group-hover:bg-white/20 mx-auto mb-4 flex items-center justify-center text-line group-hover:text-white">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        </div>
+        <p class="font-bold text-[16px] mb-2">LINEで相談</p>
+        <p class="text-xs opacity-80 mb-4">気軽にチャットでご質問</p>
+        <span class="inline-block bg-line group-hover:bg-white group-hover:text-line text-white px-5 py-2.5 rounded text-[13px] font-bold">LINEでお問合せ</span>
+      </a>
+
+      <!-- TEL CTA -->
+      <a href="tel:0429805080" class="bg-white text-navy rounded-lg p-7 hover:bg-orange hover:text-white transition-colors text-center group">
+        <div class="w-14 h-14 rounded-full bg-orange/10 group-hover:bg-white/20 mx-auto mb-4 flex items-center justify-center text-orange group-hover:text-white">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <p class="font-bold text-[16px] mb-2">お電話で相談</p>
+        <p class="text-xs opacity-80 mb-3">平日 10:00 - 18:00</p>
+        <p class="num-display text-2xl font-bold leading-none mb-2">042-980-5080</p>
+        <p class="text-[10px] opacity-70">タップで発信</p>
+      </a>
+    </div>
+
+    <p class="text-center text-white/60 text-xs mt-10">資料請求・お問い合わせは<strong class="text-white">完全無料</strong>。しつこい営業のご連絡はいたしません。</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT REXCEED ============ -->
+<section id="about" class="bg-base py-20 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="text-orange font-bold text-sm tracking-wider mb-3">ABOUT REXCEED</p>
+      <h2 class="text-3xl lg:text-[36px] font-bold text-ink mb-4 leading-snug">レクシードだからできるマンション管理サポート</h2>
+      <p class="text-sub text-[15px] leading-relaxed max-w-2xl mx-auto">
+        本サービスは、修繕工事会社「株式会社レクシード」が運営しています。<br class="hidden md:block">
+        建物の専門家としての知見を活かし、マンション管理組合をサポートします。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mb-12">
+      <div class="bg-white rounded-lg card-shadow overflow-hidden">
+        <img src="./photograph-1.png" alt="防水工事の現場" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h3 class="font-bold text-ink mb-2">防水対策・雨漏りに強い</h3>
+          <p class="text-sub text-[14px] leading-relaxed">
+            マンションに限らず、難易度の高いリゾート施設など、さまざまな商業施設の防水にも対応しています。
+          </p>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg card-shadow overflow-hidden">
+        <img src="./photograph-2.png" alt="マンション修繕工事" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h3 class="font-bold text-ink mb-2">安定的な受注実績</h3>
+          <p class="text-sub text-[14px] leading-relaxed">
+            右肩上がりで成長を続けています。地元を中心に修繕工事を的確に受注し、首都圏を中心に安定的に広げています。
+          </p>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg card-shadow overflow-hidden">
+        <img src="./photograph-3.png" alt="BR 工法・特許技術" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h3 class="font-bold text-ink mb-2">BR 工法 特許技術</h3>
+          <p class="text-sub text-[14px] leading-relaxed">
+            BR 工法という特殊な工法の特許技術を共有化。技術力でお客様に貢献します。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-5">
+      <img src="./logo.png" alt="株式会社レクシード" class="h-14 w-auto">
+      <a href="https://rexceed-kt.co.jp" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 text-navy font-bold hover:text-orange transition">
+        株式会社レクシード 公式サイト
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M7 17L17 7M17 7H7M17 7V17"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-navy-dark text-white/80 py-12">
+  <div class="max-w-[1200px] mx-auto px-6 flex flex-col items-center text-center gap-5">
+    <div class="bg-white rounded inline-block p-3">
+      <img src="./logo.png" alt="REXCEED" class="h-8 w-auto"/>
+    </div>
+    <div class="text-[12px] text-white/70 leading-relaxed">
+      <p class="mb-1"><strong class="text-white/90">株式会社レクシード</strong></p>
+      <p>〒186-0003 東京都国立市富士見台4-11-32 矢川ビル2-C</p>
+      <p>TEL <span class="num-display">042-980-5080</span> / 受付時間 平日 10:00 - 18:00</p>
+    </div>
+    <p class="text-[11px] text-white/50 pt-4 border-t border-white/10 w-full max-w-sm">&copy; 2026 REXCEED Co., Ltd. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ CONTACT MODAL ============ -->
+<div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="modal-card" role="document">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+      <h3 id="contactModalTitle" class="text-[17px] font-bold text-navy">お問い合わせ・資料請求</h3>
+      <button type="button" data-close-modal aria-label="閉じる" class="text-gray-400 hover:text-gray-700">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="contactForm" class="p-6 space-y-4">
+      <div>
+        <label class="modal-label" for="cf-company">会社名・組合名<span class="modal-required">必須</span></label>
+        <input id="cf-company" name="company" type="text" required class="modal-input" placeholder="例：○○マンション管理組合">
+      </div>
+      <div>
+        <label class="modal-label" for="cf-name">ご担当者様お名前<span class="modal-required">必須</span></label>
+        <input id="cf-name" name="name" type="text" required class="modal-input" placeholder="例：山田 太郎">
+      </div>
+      <div>
+        <label class="modal-label" for="cf-email">メールアドレス<span class="modal-required">必須</span></label>
+        <input id="cf-email" name="email" type="email" required class="modal-input" placeholder="example@example.com">
+      </div>
+      <div>
+        <label class="modal-label" for="cf-tel">電話番号</label>
+        <input id="cf-tel" name="tel" type="tel" class="modal-input" placeholder="例：03-1234-5678">
+      </div>
+      <div>
+        <label class="modal-label" for="cf-message">お問い合わせ内容</label>
+        <textarea id="cf-message" name="message" rows="4" class="modal-input" placeholder="ご質問やご相談内容をご記入ください"></textarea>
+      </div>
+      <label class="flex items-start gap-2.5 cursor-pointer bg-base p-3 rounded">
+        <input type="checkbox" name="shiryou" id="shiryouCheck" class="mt-0.5 w-4 h-4 accent-orange shrink-0">
+        <span class="text-[14px] text-ink leading-snug"><strong class="font-bold">資料を希望する</strong><br/><span class="text-[12px] text-sub">サービス概要資料を別途お送りいたします。</span></span>
+      </label>
+      <div class="pt-2">
+        <button type="submit" class="btn-primary w-full py-3.5 rounded font-bold text-[15px]">送信する</button>
+      </div>
+      <p class="text-[11px] text-sub text-center leading-relaxed">
+        ※ 送信ボタンを押すと、お使いのメールアプリが起動し、<br/>
+        入力内容が <strong>share-info@rexceed-kt.co.jp</strong> 宛のメールに自動展開されます。<br/>
+        内容ご確認のうえ、メールアプリから送信してください。
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Estimate carousel: auto-advance every 4s, dot navigation
+  document.querySelectorAll('[data-est-carousel]').forEach(root => {
+    const slides = root.querySelectorAll('.est-slide');
+    const dots = root.querySelectorAll('.est-dots button');
+    if (!slides.length) return;
+    let idx = 0;
+    let timer;
+    const show = (i) => {
+      idx = i;
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('active', k === i));
+    };
+    const start = () => { timer = setInterval(() => show((idx + 1) % slides.length), 4000); };
+    const reset = () => { clearInterval(timer); start(); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); reset(); }));
+    start();
+  });
+
+  // Contact modal: open/close + mailto submit
+  (function() {
+    const modal = document.getElementById('contactModal');
+    const shiryouCheck = document.getElementById('shiryouCheck');
+    if (!modal) return;
+
+    const open = (preCheck = false) => {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      shiryouCheck.checked = !!preCheck;
+      setTimeout(() => document.getElementById('cf-company')?.focus(), 50);
+    };
+    const close = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-open-contact]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        open(btn.dataset.openContact === 'shiryou');
+      });
+    });
+    document.querySelectorAll('[data-close-modal]').forEach(el => {
+      el.addEventListener('click', close);
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) close();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const v = (k) => (fd.get(k) || '').toString().trim();
+      const shiryouYes = !!fd.get('shiryou');
+
+      const subject = `[マンション管理サポート] ${shiryouYes ? 'お問い合わせ・資料請求' : 'お問い合わせ'}（${v('company')}様）`;
+      const body = [
+        '株式会社レクシード ご担当者様',
+        '',
+        '「マンション管理サポート」LP よりお問い合わせいたします。',
+        '',
+        '■ 会社名・組合名',
+        v('company'),
+        '',
+        '■ ご担当者様お名前',
+        v('name'),
+        '',
+        '■ メールアドレス',
+        v('email'),
+        '',
+        '■ 電話番号',
+        v('tel') || '（未入力）',
+        '',
+        '■ 資料請求のご希望',
+        shiryouYes ? 'はい（資料送付希望）' : 'いいえ',
+        '',
+        '■ お問い合わせ内容',
+        v('message') || '（特になし）',
+        '',
+        '何卒よろしくお願いいたします。',
+      ].join('\n');
+
+      const href = `mailto:share-info@rexceed-kt.co.jp?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+    });
+  })();
+</script>
+
+</body>
+</html>
